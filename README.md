@@ -24,6 +24,35 @@
 - `tests/`：协议、目录布局、打包和插件合同测试。
 - `WORKSTATION_SPEC.md`：产品体验和验收规格。
 
+## 在 DSH 电脑客户端中安装
+
+本仓库根目录就是 Skill 根目录，包含顶层 `SKILL.md`，可作为 Agent Skill 导入；不需要先安装成 DSH 插件/npm 包。
+
+### 方式 A：从 DSH 的 Skills 页面导入（优先）
+
+1. 打开 DSH Desktop 的 Skills / Skill Manager / Import from GitHub（不同版本菜单名称可能不同）。
+2. 粘贴：`https://github.com/sususgh/Dafeiyu-Game-Forge-Skill`
+3. 选择仓库根目录的 Skill 并确认导入。
+4. 在已安装列表中确认 `dafeiyu-blenderda-3d-creator`，刷新 Skill 列表或新开会话。
+
+### 方式 B：让 DSH 助手协助导入
+
+将下面指令发给 DSH 助手。助手必须先检查真实 Skill 目录与权限，不覆盖同名目录，也不执行未经审阅的脚本。
+
+```text
+请安装 GitHub 仓库 https://github.com/sususgh/Dafeiyu-Game-Forge-Skill 作为我的用户级 DSH Skill。
+先检查当前 DSH 版本、实际 Skill 搜索目录和写入权限；确认仓库根目录 SKILL.md 的 YAML frontmatter 有效后，将仓库内容安装到用户 Skill 目录下的 dafeiyu-blenderda-3d-creator 文件夹。不要覆盖同名目录；若已存在，先报告并询问是否更新。安装后重新扫描 Skill，并报告实际路径、识别到的 Skill 名称和缺失依赖。
+注意：安装 Skill 文件不代表 BlenderDA 引擎已安装。检查 runtime 是否存在；若缺失，明确报告，不要假称已经可以建模，也不要执行建模测试。
+```
+
+> 不同 DSH 发行版的菜单和目录可能不同。若客户端没有 GitHub 导入功能，方式 B 需要客户端提供本地文件读写能力；仅在聊天里发送仓库名称不能绕过权限。
+
+### 当前安装边界
+
+- 可导入：Skill 指令、Worker/服务源码、BlenderDA 插件源码、Schema、启动器和工作站前端。
+- 当前源码仓库不包含 Windows x64 完整 BlenderDA 二进制运行时。
+- 因此可以先安装并让 DSH 识别 Skill，但在引擎构建和部署完成前，不能承诺安装后立即开始真实 3D 建模。
+
 ## 开发测试
 
 需要 Python 3.11+；这些合同测试不要求安装 BlenderDA：
