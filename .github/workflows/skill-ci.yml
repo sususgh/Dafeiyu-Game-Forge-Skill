@@ -1,0 +1,29 @@
+name: Dafeiyu Skill CI
+
+on:
+  push:
+    branches: [main, "feature/**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  contract-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Skill
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile Python modules
+        run: python -m compileall -q scripts blenderda_addon tests
+      - name: Validate JSON contracts
+        run: |
+          python -m json.tool schemas/scene-request.schema.json >/dev/null
+          python -m json.tool bundle-manifest.json >/dev/null
+      - name: Run Skill contract tests
+        run: python -m unittest discover -s tests -v
