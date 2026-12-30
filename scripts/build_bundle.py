@@ -51,8 +51,8 @@ def main():
     parser.add_argument("--source-url", default="https://github.com/sususgh/blenderDA")
     args = parser.parse_args()
 
-    repo = Path(__file__).resolve().parents[2]
-    skill = repo / "dafeiyu_skill"
+    # This repository is the Skill root; do not assume it lives inside BlenderDA.
+    skill = Path(__file__).resolve().parents[1]
     engine = Path(args.engine_dir).expanduser().resolve()
     if not engine.is_dir():
         parser.error("--engine-dir must be an existing directory")
